@@ -1,685 +1,1279 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
-    <title>Gholam IP Scanner</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: system-ui, 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-        body {
-            background: linear-gradient(135deg, #0a0f1c, #0b0d15);
-            min-height: 100vh;
-            padding: 16px;
-        }
-        .container {
-            max-width: 750px;
-            margin: 0 auto;
-        }
-        .card {
-            background: rgba(20, 22, 40, 0.9);
-            backdrop-filter: blur(12px);
-            border-radius: 24px;
-            padding: 20px;
-            margin-bottom: 18px;
-            border: 1px solid rgba(0, 242, 254, 0.25);
-            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
-        }
-        
-        .logo-text {
-            text-align: center;
-            margin-bottom: 10px;
-        }
-        .gholam-name {
-            font-size: 2.8rem;
-            font-weight: 900;
-            background: linear-gradient(135deg, #00f2fe, #4facfe, #f5b042, #ff416c);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            letter-spacing: -1px;
-            text-shadow: 0 0 30px rgba(0, 242, 254, 0.3);
-            animation: glowPulse 2s ease-in-out infinite alternate;
-        }
-        .taksir-sub {
-            font-size: 1rem;
-            color: #8e9aaf;
-            letter-spacing: 3px;
-            margin-top: 5px;
-        }
-        @keyframes glowPulse {
-            0% { text-shadow: 0 0 10px rgba(0, 242, 254, 0.3); }
-            100% { text-shadow: 0 0 30px rgba(0, 242, 254, 0.7); }
-        }
-        .border-neon {
-            width: 80px;
-            height: 2px;
-            background: linear-gradient(90deg, transparent, #00f2fe, #f5b042, transparent);
-            margin: 12px auto 0;
-        }
-        
-        .sub {
-            color: #8e9aaf;
-            font-size: 0.75rem;
-            margin-bottom: 20px;
-        }
-        textarea, input, select {
-            width: 100%;
-            padding: 12px;
-            background: #03060f;
-            border: 1px solid #2a3450;
-            border-radius: 18px;
-            color: white;
-            font-size: 13px;
-            margin: 8px 0;
-        }
-        textarea:focus, input:focus, select:focus {
-            outline: none;
-            border-color: #00f2fe;
-        }
-        .flex-row {
-            display: flex;
-            gap: 12px;
-            flex-wrap: wrap;
-            margin: 10px 0;
-        }
-        button {
-            background: linear-gradient(95deg, #00c6fb, #005bea);
-            border: none;
-            padding: 12px 16px;
-            border-radius: 40px;
-            color: white;
-            font-weight: bold;
-            cursor: pointer;
-            flex: 1;
-            transition: 0.2s;
-            font-size: 14px;
-        }
-        button:hover {
-            transform: translateY(-2px);
-            opacity: 0.9;
-        }
-        .btn-stop {
-            background: linear-gradient(95deg, #ff416c, #ff4b2b);
-        }
-        .btn-outline {
-            background: transparent;
-            border: 1px solid #2a3450;
-        }
-        .btn-purple {
-            background: linear-gradient(95deg, #8b5cf6, #7c3aed);
-        }
-        .stats {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 12px;
-            margin-bottom: 20px;
-        }
-        .stat {
-            background: #03060f;
-            padding: 12px;
-            border-radius: 20px;
-            text-align: center;
-        }
-        .stat-label {
-            font-size: 12px;
-            color: #8e9aaf;
-            margin-top: 5px;
-        }
-        .stat-number {
-            font-size: 1.8rem;
-            font-weight: bold;
-            color: #00f2fe;
-        }
-        .progress-bar {
-            background: #0a0f1c;
-            border-radius: 40px;
-            height: 28px;
-            overflow: hidden;
-            margin: 15px 0;
-        }
-        .progress-fill {
-            background: linear-gradient(90deg, #00f2fe, #4facfe);
-            width: 0%;
-            height: 100%;
-            transition: width 0.2s;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 12px;
-            font-weight: bold;
-        }
-        .result-box {
-            background: #01050c;
-            border-radius: 20px;
-            padding: 16px;
-            margin-top: 15px;
-            max-height: 350px;
-            overflow-y: auto;
-        }
-        .ip-item {
-            background: #0e121f;
-            padding: 10px 14px;
-            margin: 6px 0;
-            border-radius: 40px;
-            font-family: monospace;
-            font-size: 12px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-left: 3px solid #2ecc71;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-        .ip-text {
-            color: #2ecc71;
-            font-weight: bold;
-            direction: ltr;
-            text-align: left;
-            font-size: 13px;
-        }
-        .sni-text {
-            color: #f5b042;
-            font-size: 10px;
-            background: #1a1f2e;
-            padding: 2px 8px;
-            border-radius: 20px;
-        }
-        .ip-ping {
-            color: #8e9aaf;
-            font-size: 10px;
-        }
-        .badge {
-            background: rgba(46, 204, 113, 0.2);
-            padding: 4px 10px;
-            border-radius: 30px;
-            font-size: 10px;
-        }
-        .footer {
-            text-align: center;
-            margin-top: 20px;
-            font-size: 11px;
-            color: #5c6e8c;
-            line-height: 1.8;
-        }
-        button:disabled {
-            opacity: 0.5;
-            transform: none;
-            cursor: not-allowed;
-        }
-        @media (max-width: 550px) {
-            .gholam-name { font-size: 1.8rem; }
-            .stat-number { font-size: 1.3rem; }
-            button { padding: 10px; font-size: 12px; }
-            .ip-text { font-size: 10px; }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SalehFrame | IP Scanner v1.0</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22190 330 900 480%22%3E%3Crect x=%22190%22 y=%22330%22 width=%22900%22 height=%22480%22 rx=%2260%22 fill=%22%23000%22/%3E%0A%3Cdefs%3E%0A  %3ClinearGradient id=%22fchr%22 gradientUnits=%22userSpaceOnUse%22 x1=%220%22 y1=%22430%22 x2=%220%22 y2=%22745%22%3E%0A    %3Cstop offset=%220%22 stop-color=%22%23ffffff%22/%3E%3Cstop offset=%22.28%22 stop-color=%22%23d3d9de%22/%3E%0A    %3Cstop offset=%22.52%22 stop-color=%22%238b959d%22/%3E%3Cstop offset=%22.64%22 stop-color=%22%23e9edf0%22/%3E%3Cstop offset=%221%22 stop-color=%22%236f7a82%22/%3E%0A  %3C/linearGradient%3E%0A  %3ClinearGradient id=%22flime%22 gradientUnits=%22userSpaceOnUse%22 x1=%220%22 y1=%22540%22 x2=%220%22 y2=%22700%22%3E%0A    %3Cstop offset=%220%22 stop-color=%22%23e4ff72%22/%3E%3Cstop offset=%22.5%22 stop-color=%22%238fe000%22/%3E%3Cstop offset=%221%22 stop-color=%22%234c9a00%22/%3E%0A  %3C/linearGradient%3E%0A%3C/defs%3E%0A%3Cg stroke-linejoin=%22round%22%3E%0A  %3Cpath d=%22M700 463 H450 C375 463 345 505 402 530 C470 560 565 548 622 582 C688 622 655 692 560 692 H262%22 fill=%22none%22 stroke=%22%23050605%22 stroke-width=%2266%22/%3E%0A  %3Cpath d=%22M700 463 H450 C375 463 345 505 402 530 C470 560 565 548 622 582 C688 622 655 692 560 692 H262%22 fill=%22none%22 stroke=%22url%28%23fchr%29%22 stroke-width=%2254%22/%3E%0A  %3Cpath d=%22M700 463 H450 C375 463 345 505 402 530 C470 560 565 548 622 582 C688 622 655 692 560 692 H262%22 fill=%22none%22 stroke=%22%23fff%22 stroke-opacity=%22.5%22 stroke-width=%225%22 transform=%22translate%280,-15%29%22/%3E%0A  %3Cpath d=%22M500 549 C555 548 600 562 622 582 C672 612 662 680 590 691%22 fill=%22none%22 stroke=%22url%28%23flime%29%22 stroke-width=%2232%22/%3E%0A%3C/g%3E%0A%3Cg stroke=%22%23050605%22 stroke-width=%224%22 stroke-linejoin=%22miter%22%3E%0A  %3Cpolygon points=%22700,435 1052,435 1000,492 700,492%22 fill=%22url%28%23fchr%29%22/%3E%0A  %3Cpath d=%22M722 500 H776 V668 C776 700 760 726 740 742 C726 722 722 700 722 668 Z%22 fill=%22url%28%23fchr%29%22/%3E%0A  %3Cpolygon points=%22776,524 976,524 912,581 776,581%22 fill=%22url%28%23fchr%29%22/%3E%0A%3C/g%3E%0A%3Cline x1=%22706%22 y1=%22441%22 x2=%221044%22 y2=%22441%22 stroke=%22%23fff%22 stroke-opacity=%22.55%22 stroke-width=%223%22/%3E%0A%3Cline x1=%22782%22 y1=%22530%22 x2=%22962%22 y2=%22530%22 stroke=%22%23fff%22 stroke-opacity=%22.45%22 stroke-width=%223%22/%3E%0A%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+    /* قالب رنگی لوگوی SalehFrame: مشکی + کروم نقره‌ای + سبز لیمویی نئون */
+    --bg-deep: #020403;
+    --bg-card: rgba(10, 14, 10, 0.88);
+    --bg-inset: rgba(0, 0, 0, 0.62);
+    --lime: #a6ff00;
+    --lime-bright: #c8ff3d;
+    --lime-dark: #5fb300;
+    --silver: #e8ecef;
+    --silver-mid: #aab3ba;
+    --silver-dark: #6f7a82;
+    --primary: var(--lime);
+    --border-glow: rgba(166, 255, 0, 0.16);
+    --border-active: rgba(166, 255, 0, 0.6);
+    --success: #7dff4f;
+    --danger: #ff4d5e;
+    --warning: #ffb41f;
+    --text-main: #eef2ee;
+    --text-muted: #8c978f;
+    --text-dim: #566058;
+    --grad-lime: linear-gradient(135deg, #c8ff3d 0%, #7ad100 100%);
+    --grad-chrome: linear-gradient(180deg, #ffffff 0%, #b9c1c7 45%, #6f7a82 100%);
+}
+
+body {
+    font-family: 'Vazirmatn', 'Inter', Tahoma, sans-serif;
+    background: var(--bg-deep);
+    color: var(--text-main);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* پس‌زمینه */
+.bg-ambient { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.bg-glow-1 {
+    position: absolute; top: -25%; left: -15%; width: 70%; height: 70%;
+    background: radial-gradient(circle, rgba(166,255,0,0.10) 0%, transparent 70%);
+    filter: blur(80px); animation: float1 20s ease-in-out infinite;
+}
+.bg-glow-2 {
+    position: absolute; bottom: -25%; right: -15%; width: 70%; height: 70%;
+    background: radial-gradient(circle, rgba(200,210,220,0.07) 0%, transparent 70%);
+    filter: blur(90px); animation: float2 18s ease-in-out infinite;
+}
+.bg-grid {
+    position: absolute; inset: 0;
+    background-image:
+        linear-gradient(rgba(166,255,0,0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(166,255,0,0.035) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse at 50% 0%, #000 0%, transparent 70%);
+    -webkit-mask-image: radial-gradient(ellipse at 50% 0%, #000 0%, transparent 70%);
+}
+@keyframes float1 { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(5%,5%) scale(1.1); } }
+@keyframes float2 { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(-5%,-5%) scale(1.1); } }
+
+.container { position: relative; z-index: 2; max-width: 1400px; margin: 0 auto; padding: 20px 24px; }
+
+/* هدر */
+.header {
+    text-align: center;
+    padding: 24px 0 26px;
+    border-bottom: 1px solid rgba(166,255,0,0.14);
+    margin-bottom: 26px;
+}
+.logo-svg {
+    width: min(520px, 90vw); height: auto; display: block; margin: 0 auto; overflow: visible;
+    filter: drop-shadow(0 0 22px rgba(166,255,0,0.18));
+}
+.sf-flare { transform-box: fill-box; transform-origin: center; animation: twinkle 3.2s ease-in-out infinite; }
+@keyframes twinkle { 0%,100% { opacity: .55; transform: scale(.82); } 50% { opacity: 1; transform: scale(1.08); } }
+@media (prefers-reduced-motion: reduce) { .sf-flare { animation: none; } }
+input[type=checkbox] { width: 18px; height: 18px; padding: 0; accent-color: #a6ff00; flex-shrink: 0; cursor: pointer; }
+.check { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--text-main); margin: 0 0 10px; font-weight: 500; cursor: pointer; }
+.vl-card {
+    background: rgba(0,0,0,0.6); border: 1px solid rgba(166,255,0,0.12); border-radius: 16px; padding: 14px;
+    display: flex; gap: 14px; align-items: center; flex-wrap: wrap;
+}
+.vl-card h4 { color: var(--lime); font-size: 14px; margin-bottom: 8px; word-break: break-word; }
+.vl-card code {
+    display: block; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--silver-mid);
+    word-break: break-all; direction: ltr; text-align: left; background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.06); border-radius: 10px; padding: 8px 10px;
+}
+.vl-body { flex: 1; min-width: 240px; }
+.info-line { font-size: 12px; color: var(--silver-mid); margin-top: 12px; line-height: 1.9; }
+.logo-sub {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--silver-mid);
+    margin-top: 6px;
+    letter-spacing: 3px;
+    font-weight: 500;
+}
+.badge-group { display: flex; justify-content: center; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+.badge {
+    padding: 4px 14px; border-radius: 40px; font-size: 11px; font-weight: 600;
+    background: rgba(166,255,0,0.07); border: 1px solid rgba(166,255,0,0.22); color: var(--lime);
+}
+.badge.silver { background: rgba(232,236,239,0.06); border-color: rgba(232,236,239,0.2); color: var(--silver); }
+.badge.green { background: rgba(125,255,79,0.07); border-color: rgba(125,255,79,0.22); color: var(--success); }
+.gh-link {
+    display: inline-flex; align-items: center; gap: 8px;
+    margin-top: 16px; padding: 7px 18px; border-radius: 40px;
+    border: 1px solid rgba(232,236,239,0.25); color: var(--silver);
+    background: rgba(255,255,255,0.03);
+    font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600;
+    text-decoration: none; transition: all .2s;
+}
+.gh-link:hover { border-color: var(--lime); color: var(--lime); box-shadow: 0 0 18px rgba(166,255,0,0.2); transform: translateY(-2px); }
+.gh-link svg { width: 16px; height: 16px; fill: currentColor; }
+
+/* هشدار */
+.notice {
+    display: none; margin-bottom: 20px; padding: 12px 18px; border-radius: 16px;
+    background: rgba(255,180,31,0.08); border: 1px solid rgba(255,180,31,0.35);
+    color: var(--warning); font-size: 12.5px; line-height: 1.9;
+}
+.notice.show { display: block; }
+
+/* تب‌ها */
+.tabs {
+    display: flex; gap: 8px; background: rgba(8,12,8,0.85); backdrop-filter: blur(12px);
+    border-radius: 60px; padding: 6px; margin-bottom: 28px; border: 1px solid rgba(166,255,0,0.12);
+}
+.tab-btn {
+    flex: 1; padding: 12px 20px; border: none; background: transparent; color: var(--text-muted);
+    font-family: inherit; font-weight: 600; font-size: 14px; border-radius: 50px; cursor: pointer;
+    transition: all .2s ease; display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+.tab-btn:hover { color: var(--text-main); background: rgba(166,255,0,0.06); }
+.tab-btn.active {
+    background: var(--grad-lime); color: #0a1400;
+    box-shadow: 0 4px 18px rgba(166,255,0,0.35);
+}
+
+.panel { display: none; animation: fadeIn .25s ease; }
+.panel.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+/* کارت‌ها */
+.card {
+    background: var(--bg-card); backdrop-filter: blur(16px);
+    border: 1px solid var(--border-glow); border-radius: 24px;
+    padding: 24px; margin-bottom: 20px; transition: all .2s;
+}
+.card:hover { border-color: var(--border-active); box-shadow: 0 8px 32px rgba(0,0,0,0.45), 0 0 0 1px rgba(166,255,0,0.05); }
+.card-title {
+    display: flex; align-items: center; gap: 12px; margin-bottom: 20px;
+    font-size: 1.1rem; font-weight: 700;
+    background: var(--grad-chrome); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.card-title-icon { font-size: 1.4rem; -webkit-text-fill-color: initial; }
+.card-desc { font-size: 13px; color: var(--text-muted); margin-bottom: 16px; line-height: 1.9; }
+
+/* فرم‌ها */
+textarea, input, select {
+    width: 100%; padding: 12px 16px; background: rgba(0,0,0,0.75);
+    border: 1px solid rgba(166,255,0,0.16); border-radius: 14px; color: var(--text-main);
+    font-family: 'JetBrains Mono', monospace; font-size: 13px; transition: all .2s; outline: none;
+}
+textarea { resize: vertical; direction: ltr; text-align: left; }
+input[type=number], input[type=text] { direction: ltr; text-align: left; }
+textarea:focus, input:focus, select:focus { border-color: var(--lime); box-shadow: 0 0 0 3px rgba(166,255,0,0.12); }
+select option { background: #0a0f0a; color: var(--text-main); }
+label { font-size: 12px; font-weight: 600; color: var(--text-muted); display: block; margin-bottom: 6px; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+
+/* پورت‌ها */
+.port-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(85px, 1fr)); gap: 8px; margin: 12px 0; }
+.port-card {
+    background: rgba(0,0,0,0.6); border: 1px solid rgba(166,255,0,0.12); border-radius: 12px;
+    padding: 10px 6px; text-align: center; cursor: pointer; transition: all .15s; user-select: none;
+}
+.port-card:hover { border-color: var(--lime); background: rgba(166,255,0,0.05); }
+.port-card.active { border-color: var(--lime); background: rgba(166,255,0,0.12); box-shadow: 0 0 12px rgba(166,255,0,0.18); }
+.port-card.tls.active { border-color: var(--warning); background: rgba(255,180,31,0.1); box-shadow: 0 0 12px rgba(255,180,31,0.15); }
+.port-num { font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 14px; }
+.port-name { font-size: 9px; color: var(--text-muted); margin-top: 3px; }
+
+/* چیپس */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.chip {
+    padding: 6px 16px; background: rgba(8,12,8,0.9); border: 1px solid rgba(166,255,0,0.16);
+    border-radius: 30px; font-size: 12px; cursor: pointer; transition: all .15s; font-weight: 500; user-select: none;
+}
+.chip:hover { border-color: var(--lime); color: var(--lime); }
+.chip.selected { background: rgba(166,255,0,0.15); border-color: var(--lime); color: var(--lime); }
+
+/* دکمه‌ها */
+.btn {
+    padding: 10px 24px; border-radius: 40px; border: none; font-family: inherit;
+    font-weight: 700; font-size: 13px; cursor: pointer; transition: all .2s;
+    display: inline-flex; align-items: center; gap: 8px;
+}
+.btn:disabled { opacity: .45; cursor: not-allowed; transform: none !important; }
+.btn-primary { background: var(--grad-lime); color: #0a1400; box-shadow: 0 4px 16px rgba(166,255,0,0.32); }
+.btn-primary:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(166,255,0,0.5); }
+.btn-secondary { background: rgba(232,236,239,0.07); border: 1px solid rgba(232,236,239,0.22); color: var(--silver); }
+.btn-secondary:hover:not(:disabled) { background: rgba(232,236,239,0.14); border-color: var(--silver); }
+.btn-danger { background: rgba(255,77,94,0.12); border: 1px solid rgba(255,77,94,0.35); color: var(--danger); }
+.btn-danger:hover:not(:disabled) { background: rgba(255,77,94,0.22); }
+.btn-success { background: rgba(166,255,0,0.1); border: 1px solid rgba(166,255,0,0.35); color: var(--lime); }
+.btn-success:hover:not(:disabled) { background: rgba(166,255,0,0.2); }
+.btn-group { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px; align-items: center; }
+
+/* آمار */
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 14px; margin-bottom: 20px; }
+.stat-card {
+    background: rgba(0,0,0,0.6); border: 1px solid rgba(166,255,0,0.12);
+    border-radius: 18px; padding: 16px; text-align: center;
+}
+.stat-number { font-size: 2rem; font-weight: 800; font-family: 'JetBrains Mono', monospace; color: var(--silver); }
+.stat-number.lime { color: var(--lime); text-shadow: 0 0 16px rgba(166,255,0,0.35); }
+.stat-number.red { color: var(--danger); }
+.stat-label { font-size: 11px; color: var(--text-muted); margin-top: 4px; }
+
+/* پیشرفت */
+.progress-bar {
+    background: rgba(0,0,0,0.8); border-radius: 40px; height: 28px; overflow: hidden;
+    margin: 16px 0; border: 1px solid rgba(166,255,0,0.18);
+}
+.progress-fill {
+    height: 100%; min-width: 38px; background: var(--grad-lime); border-radius: 40px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 800; transition: width .3s ease; color: #0a1400;
+    font-family: 'JetBrains Mono', monospace; box-shadow: 0 0 14px rgba(166,255,0,0.45);
+}
+
+/* نتایج */
+.results-box {
+    background: var(--bg-inset); border-radius: 18px; padding: 12px; max-height: 450px;
+    overflow-y: auto; border: 1px solid rgba(166,255,0,0.1); direction: ltr;
+}
+.result-row {
+    display: grid; grid-template-columns: 1fr auto auto auto auto; gap: 12px; align-items: center;
+    padding: 12px 14px; background: rgba(166,255,0,0.025); border: 1px solid rgba(166,255,0,0.09);
+    border-radius: 14px; margin-bottom: 6px; font-family: 'JetBrains Mono', monospace;
+    font-size: 12px; cursor: pointer; transition: all .15s;
+}
+.result-row:hover { border-color: var(--lime); background: rgba(166,255,0,0.06); transform: translateX(4px); }
+.result-row.copied { background: rgba(166,255,0,0.2); border-color: var(--lime); }
+.result-ip { color: var(--lime); font-weight: 600; }
+.result-port { color: var(--silver-mid); }
+.result-ping { color: var(--silver); }
+.result-badge { padding: 2px 8px; border-radius: 20px; font-size: 9px; font-weight: 700; }
+.badge-ws { background: rgba(166,255,0,0.14); color: var(--lime); }
+.badge-tls { background: rgba(255,180,31,0.13); color: var(--warning); }
+.badge-tcp { background: rgba(232,236,239,0.1); color: var(--silver-mid); }
+
+/* لاگ */
+.log-box {
+    background: var(--bg-inset); border-radius: 16px; padding: 12px; max-height: 180px;
+    overflow-y: auto; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; direction: ltr;
+}
+.log-line { padding: 4px 0; border-bottom: 1px solid rgba(255,255,255,0.04); display: flex; gap: 12px; }
+.log-time { color: var(--text-dim); flex-shrink: 0; }
+.log-msg { color: var(--text-main); }
+.log-msg.success { color: var(--lime); }
+.log-msg.error { color: var(--danger); }
+.log-msg.warning { color: var(--warning); }
+.log-msg.info { color: var(--silver-mid); }
+
+.out-box { min-height: 140px; font-size: 13px; line-height: 1.8; }
+
+/* فوتر */
+.footer {
+    text-align: center; padding: 36px 0 24px; font-size: 11.5px; color: var(--text-muted);
+    border-top: 1px solid rgba(166,255,0,0.1); margin-top: 20px; line-height: 2.1;
+}
+.footer a { color: var(--lime); text-decoration: none; font-family: 'JetBrains Mono', monospace; }
+.footer a:hover { text-decoration: underline; }
+.footer strong { color: var(--silver); }
+
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: rgba(0,0,0,0.4); border-radius: 10px; }
+::-webkit-scrollbar-thumb { background: var(--lime-dark); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: var(--lime); }
+::selection { background: rgba(166,255,0,0.3); color: #fff; }
+
+@media (max-width: 768px) {
+    .container { padding: 12px; }
+    .result-row { grid-template-columns: 1fr auto; gap: 8px; }
+    .tabs { flex-wrap: wrap; border-radius: 20px; }
+    .tab-btn { padding: 8px 12px; font-size: 12px; }
+    .grid-3 { grid-template-columns: 1fr; }
+}
+</style>
 </head>
 <body>
+
+<div class="bg-ambient">
+    <div class="bg-glow-1"></div>
+    <div class="bg-glow-2"></div>
+    <div class="bg-grid"></div>
+</div>
+
 <div class="container">
-    <div class="card" style="text-align: center;">
-        <div class="logo-text">
-            <div class="gholam-name">GHOLAM</div>
-            <div class="taksir-sub">✦ IP SCANNER ✦</div>
-            <div class="border-neon"></div>
+    <div class="header">
+        <svg class="logo-svg" xmlns="http://www.w3.org/2000/svg" viewBox="40 225 1190 650" role="img" aria-label="SalehFrame logo">
+<defs>
+  <linearGradient id="hchr" gradientUnits="userSpaceOnUse" x1="0" y1="430" x2="0" y2="745">
+    <stop offset="0" stop-color="#ffffff"/><stop offset=".28" stop-color="#d3d9de"/>
+    <stop offset=".52" stop-color="#8b959d"/><stop offset=".64" stop-color="#e9edf0"/><stop offset="1" stop-color="#6f7a82"/>
+  </linearGradient>
+  <linearGradient id="hlime" gradientUnits="userSpaceOnUse" x1="0" y1="540" x2="0" y2="700">
+    <stop offset="0" stop-color="#e4ff72"/><stop offset=".5" stop-color="#8fe000"/><stop offset="1" stop-color="#4c9a00"/>
+  </linearGradient>
+
+  <linearGradient id="htchr" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="60">
+    <stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#aab3ba"/><stop offset="1" stop-color="#e3e7ea"/>
+  </linearGradient>
+  <linearGradient id="htlime" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="60">
+    <stop offset="0" stop-color="#e2ff66"/><stop offset="1" stop-color="#7ad100"/>
+  </linearGradient>
+  <linearGradient id="hsR" gradientUnits="userSpaceOnUse" x1="700" y1="0" x2="1240" y2="0"><stop offset="0" stop-color="#b6ff1a"/><stop offset="1" stop-color="#b6ff1a" stop-opacity="0"/></linearGradient>
+  <linearGradient id="hsL" gradientUnits="userSpaceOnUse" x1="110" y1="0" x2="340" y2="0"><stop offset="0" stop-color="#b6ff1a" stop-opacity="0"/><stop offset="1" stop-color="#b6ff1a"/></linearGradient>
+  <linearGradient id="hsL2" gradientUnits="userSpaceOnUse" x1="50" y1="0" x2="640" y2="0"><stop offset="0" stop-color="#b6ff1a" stop-opacity="0"/><stop offset=".75" stop-color="#b6ff1a"/><stop offset="1" stop-color="#b6ff1a" stop-opacity="0"/></linearGradient>
+  <linearGradient id="hsD" gradientUnits="userSpaceOnUse" x1="740" y1="430" x2="965" y2="238"><stop offset="0" stop-color="#d4ff4a"/><stop offset="1" stop-color="#b6ff1a" stop-opacity="0"/></linearGradient>
+  <linearGradient id="hsD2" gradientUnits="userSpaceOnUse" x1="205" y1="710" x2="335" y2="585"><stop offset="0" stop-color="#b6ff1a" stop-opacity="0"/><stop offset="1" stop-color="#d4ff4a"/></linearGradient>
+  <filter id="hglow" filterUnits="userSpaceOnUse" x="0" y="150" width="1300" height="760"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <filter id="htglow" filterUnits="userSpaceOnUse" x="-40" y="-40" width="900" height="140"><feGaussianBlur stdDeviation="3.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <filter id="hsoft" filterUnits="userSpaceOnUse" x="0" y="150" width="1300" height="760"><feGaussianBlur stdDeviation="14"/></filter>
+</defs>
+<g stroke-linejoin="round">
+  <path d="M700 463 H450 C375 463 345 505 402 530 C470 560 565 548 622 582 C688 622 655 692 560 692 H262" fill="none" stroke="#050605" stroke-width="66"/>
+  <path d="M700 463 H450 C375 463 345 505 402 530 C470 560 565 548 622 582 C688 622 655 692 560 692 H262" fill="none" stroke="url(#hchr)" stroke-width="54"/>
+  <path d="M700 463 H450 C375 463 345 505 402 530 C470 560 565 548 622 582 C688 622 655 692 560 692 H262" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="5" transform="translate(0,-15)"/>
+  <path d="M500 549 C555 548 600 562 622 582 C672 612 662 680 590 691" fill="none" stroke="url(#hlime)" stroke-width="32" filter="url(#hglow)"/>
+</g>
+<g stroke="#050605" stroke-width="4" stroke-linejoin="miter">
+  <polygon points="700,435 1052,435 1000,492 700,492" fill="url(#hchr)"/>
+  <path d="M722 500 H776 V668 C776 700 760 726 740 742 C726 722 722 700 722 668 Z" fill="url(#hchr)"/>
+  <polygon points="776,524 976,524 912,581 776,581" fill="url(#hchr)"/>
+</g>
+<line x1="706" y1="441" x2="1044" y2="441" stroke="#fff" stroke-opacity=".55" stroke-width="3"/>
+<line x1="782" y1="530" x2="962" y2="530" stroke="#fff" stroke-opacity=".45" stroke-width="3"/>
+<g class="sf-streaks" stroke-linecap="round" filter="url(#hglow)">
+  <line x1="720" y1="433" x2="1240" y2="433" stroke="url(#hsR)" stroke-width="3"/>
+  <line x1="110" y1="608" x2="340" y2="608" stroke="url(#hsL)" stroke-width="3"/>
+  <line x1="50" y1="719" x2="640" y2="719" stroke="url(#hsL2)" stroke-width="3.5"/>
+  <line x1="740" y1="430" x2="965" y2="238" stroke="url(#hsD)" stroke-width="3.5"/>
+  <line x1="205" y1="710" x2="335" y2="585" stroke="url(#hsD2)" stroke-width="4"/>
+</g>
+<g class="sf-flare" style="animation-delay:0s"><circle cx="735" cy="432" r="36" fill="#b6ff1a" opacity=".55" filter="url(#hsoft)"/><path d="M735 380 Q735 432 787 432 Q735 432 735 484 Q735 432 683 432 Q735 432 735 380Z" fill="#fff" filter="url(#hglow)"/><circle cx="735" cy="432" r="7" fill="#fff"/></g>
+<g class="sf-flare" style="animation-delay:0.7s"><circle cx="1042" cy="433" r="28" fill="#b6ff1a" opacity=".55" filter="url(#hsoft)"/><path d="M1042 393 Q1042 433 1082 433 Q1042 433 1042 473 Q1042 433 1002 433 Q1042 433 1042 393Z" fill="#fff" filter="url(#hglow)"/><circle cx="1042" cy="433" r="6" fill="#fff"/></g>
+<g class="sf-flare" style="animation-delay:1.2s"><circle cx="302" cy="606" r="31" fill="#b6ff1a" opacity=".55" filter="url(#hsoft)"/><path d="M302 562 Q302 606 346 606 Q302 606 302 650 Q302 606 258 606 Q302 606 302 562Z" fill="#fff" filter="url(#hglow)"/><circle cx="302" cy="606" r="6" fill="#fff"/></g>
+<g class="sf-flare" style="animation-delay:0.4s"><circle cx="205" cy="709" r="25" fill="#b6ff1a" opacity=".55" filter="url(#hsoft)"/><path d="M205 673 Q205 709 241 709 Q205 709 205 745 Q205 709 169 709 Q205 709 205 673Z" fill="#fff" filter="url(#hglow)"/><circle cx="205" cy="709" r="5" fill="#fff"/></g>
+<g class="sf-flare" style="animation-delay:1.6s"><circle cx="545" cy="716" r="17" fill="#b6ff1a" opacity=".55" filter="url(#hsoft)"/><path d="M545 692 Q545 716 569 716 Q545 716 545 740 Q545 716 521 716 Q545 716 545 692Z" fill="#fff" filter="url(#hglow)"/><circle cx="545" cy="716" r="3" fill="#fff"/></g>
+<g transform="translate(118,768) scale(1.35)" fill="none" stroke-width="8" stroke-linejoin="miter">
+  <g><path d="M50 4 H10 L4 10 V24 L10 30 H42 L48 36 V50 L42 56 H2" transform="translate(0,0)" stroke="url(#htchr)"/><path d="M0 60 L26 14 L52 60" transform="translate(78,0)" stroke="url(#htchr)" stroke-miterlimit="10"/><path d="M5 0 V56 H50" transform="translate(156,0)" stroke="url(#htchr)"/><path d="M50 4 H5 V56 H50 M5 30 H42" transform="translate(234,0)" stroke="url(#htchr)"/><path d="M5 0 V60 M47 0 V60 M5 30 H47" transform="translate(312,0)" stroke="url(#htchr)"/></g>
+  <g filter="url(#htglow)"><path d="M5 56 V4 H50 M5 30 H40" transform="translate(390,0)" stroke="url(#htlime)"/><path d="M5 56 V4 H40 L47 11 V23 L40 30 H5 M30 30 L48 60" transform="translate(468,0)" stroke="url(#htlime)"/><path d="M0 60 L26 14 L52 60" transform="translate(546,0)" stroke="url(#htlime)" stroke-miterlimit="10"/><path d="M4 60 V0 L26 30 L48 0 V60" transform="translate(624,0)" stroke="url(#htlime)"/><path d="M50 4 H5 V56 H50 M5 30 H42" transform="translate(702,0)" stroke="url(#htlime)"/></g>
+</g>
+</svg>
+        <div class="logo-sub">IP SCANNER · PROFESSIONAL EDITION · v1.0</div>
+        <div class="badge-group">
+            <span class="badge">⚡ WebSocket Scanner</span>
+            <span class="badge silver">🔒 TLS Ready</span>
+            <span class="badge green">🌐 CDN Optimized</span>
+            <span class="badge silver">v1.0</span>
         </div>
-        <div class="sub">خروجی فقط IP | نمایش لحظه‌ای | تایم‌اوت 4500ms</div>
+        <a class="gh-link" href="https://github.com/SalehFrame" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+            github.com/SalehFrame
+        </a>
     </div>
 
-    <div class="card">
-        <textarea id="ipInput" rows="4" placeholder="لیست IPها را وارد کنید..."></textarea>
-        
-        <div class="flex-row">
-            <button id="loadFileBtn" class="btn-outline">📂 بارگذاری فایل</button>
-            <button id="prepareBtn" class="btn-purple">⚡ آماده‌سازی لیست</button>
-            <button id="clearBtn" class="btn-outline">🗑 پاک کردن</button>
+    <div class="notice" id="httpsNotice">
+        ⚠️ این صفحه روی <b>https</b> باز شده و مرورگر اتصال‌های <code>ws://</code> (پورت‌های غیر TLS مثل 80 و 8080) را مسدود می‌کند.
+        برای نتیجهٔ کامل، فایل را به‌صورت محلی (file://) یا از روی http باز کنید.
+    </div>
+
+    <div class="tabs">
+        <button class="tab-btn active" data-tab="scan" onclick="switchTab('scan')">🔍 اسکنر IP</button>
+        <button class="tab-btn" data-tab="auto" onclick="switchTab('auto')">🤖 یافتن خودکار</button>
+        <button class="tab-btn" data-tab="bpb" onclick="switchTab('bpb')">⚙️ خروجی BPB</button>
+        <button class="tab-btn" data-tab="tools" onclick="switchTab('tools')">🛠 ابزارها</button>
+        <button class="tab-btn" data-tab="ranges" onclick="switchTab('ranges')">🌐 رنج‌های CDN</button>
+    </div>
+
+    <!-- ==================== SCAN ==================== -->
+    <div id="panel-scan" class="panel active">
+        <div class="card">
+            <div class="card-title"><span class="card-title-icon">📋</span><span>منبع IP / CIDR</span></div>
+            <textarea id="ipInput" rows="5" placeholder="مثال:&#10;104.16.0.0/20&#10;172.64.0.0/20&#10;8.8.8.8&#10;185.200.232.0/24"></textarea>
+            <div class="chips" id="quickRanges"></div>
+            <div class="btn-group">
+                <button class="btn btn-secondary" onclick="loadSelectedRange()">📥 بارگذاری انتخابی</button>
+                <button class="btn btn-secondary" onclick="prepareIPs()">🔧 آماده‌سازی</button>
+                <button class="btn btn-secondary" onclick="clearIPs()">🗑 پاک کردن</button>
+            </div>
         </div>
 
-        <div class="flex-row" style="margin-top: 12px;">
-            <select id="presetSelect">
-                <option value="">🔽 رنج‌های آماده سایفون (انتخاب کنید → خودکار اعمال می‌شود)</option>
-                <option value="preset_irancell">📱 ایرانسل (185.200.232.0/24 + 185.200.233.0/24)</option>
-                <option value="preset_hamrah">📱 همراه اول (194.225.0.0/16 + 217.219.0.0/16)</option>
-                <option value="preset_saman">📱 سامانتل (185.143.232.0/24 + 185.143.233.0/24 + 5.134.192.0/20)</option>
-                <option value="preset_rightel">📱 رایتل (89.35.64.0/19 + 89.41.192.0/19 + 185.112.32.0/22)</option>
-                <option value="preset_cdn">☁️ CDN بین‌المللی (Cloudflare, Google)</option>
-                <option value="preset_all">🌍 ترکیبی (همه اپراتورها + CDN)</option>
-            </select>
+        <div class="card">
+            <div class="card-title"><span class="card-title-icon">⚡</span><span>تنظیمات اسکن</span></div>
+            <div class="port-grid" id="portGrid"></div>
+            <div class="btn-group" style="margin-top: 12px;">
+                <div style="flex: 1;">
+                    <input type="text" id="customPort" placeholder="+ پورت دلخواه (Enter)" onkeypress="if(event.key==='Enter') addCustomPort()">
+                </div>
+            </div>
+            <div class="grid-3" style="margin: 16px 0;">
+                <div><label>⏱ تایم‌اوت (ms)</label><input type="number" id="timeout" value="4000" min="500" max="30000" step="500"></div>
+                <div><label>🔄 همزمانی (حداکثر ۴۰)</label><input type="number" id="concurrency" value="15" min="1" max="40"></div>
+                <div><label>🎲 تعداد نمونه از هر CIDR</label><input type="number" id="perCidr" value="300" min="10" max="2000" step="10"></div>
+            </div>
+            <div class="btn-group">
+                <button class="btn btn-primary" id="startBtn" onclick="startScan()">▶ شروع اسکن</button>
+                <button class="btn btn-danger" id="stopBtn" onclick="stopScan()" disabled>⏹ توقف</button>
+            </div>
         </div>
 
-        <div class="flex-row">
-            <div style="flex:1"><label style="font-size:11px; color:#8e9aaf;">⏱ تایم‌اوت (ms)</label>
-            <input type="number" id="timeoutInput" value="4500"></div>
-            <div style="flex:1"><label style="font-size:11px; color:#8e9aaf;">⚡ همزمانی</label>
-            <input type="number" id="concurrencyInput" value="10"></div>
+        <div class="stats-grid">
+            <div class="stat-card"><div class="stat-number" id="statTotal">0</div><div class="stat-label">کل IP‌ها</div></div>
+            <div class="stat-card"><div class="stat-number lime" id="statOk">0</div><div class="stat-label">موفق</div></div>
+            <div class="stat-card"><div class="stat-number red" id="statFail">0</div><div class="stat-label">ناموفق</div></div>
+            <div class="stat-card"><div class="stat-number" id="statWs">0</div><div class="stat-label">WebSocket</div></div>
+            <div class="stat-card"><div class="stat-number lime" id="statBest">—</div><div class="stat-label">بهترین پینگ (ms)</div></div>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width: 0%">0%</div></div>
+
+        <div class="card">
+            <div class="card-title"><span class="card-title-icon">📡</span><span>نتایج زنده</span></div>
+            <div class="btn-group" style="margin: 0 0 16px;">
+                <button class="btn btn-success" onclick="copyAllIPs()">📋 کپی همه IP‌ها</button>
+                <button class="btn btn-secondary" onclick="copySortedIPs()">↕ کپی مرتب‌شده</button>
+                <button class="btn btn-secondary" onclick="downloadIPs()">💾 دانلود TXT</button>
+                <button class="btn btn-secondary" onclick="downloadCSV()">📊 دانلود CSV</button>
+                <button class="btn btn-danger" onclick="clearResults()">🧹 پاک کردن نتایج</button>
+                <select id="filterSelect" onchange="renderResults()" style="width: auto;">
+                    <option value="all">همه موفق</option>
+                    <option value="ws">فقط WebSocket</option>
+                    <option value="tls">فقط TLS</option>
+                </select>
+                <select id="sortSelect" onchange="renderResults()" style="width: auto;">
+                    <option value="ping">مرتب‌سازی: کمترین پینگ</option>
+                    <option value="order">مرتب‌سازی: ترتیب کشف</option>
+                </select>
+            </div>
+            <div class="results-box" id="resultsBox">
+                <div class="log-line"><span class="log-time">—</span><span class="log-msg info">منتظر شروع اسکن...</span></div>
+            </div>
+            <p class="card-desc" style="margin: 12px 0 0; font-size: 11.5px;">
+                💡 مرورگر اجازهٔ تست مستقیم TCP نمی‌دهد؛ نتیجه بر اساس رفتار اتصال WebSocket است: پاسخ سریع یعنی IP در دسترس است و تایم‌اوت یعنی احتمالاً مسدود یا غیرفعال. با کلیک روی هر ردیف، IP کپی می‌شود.
+            </p>
         </div>
 
-        <div class="flex-row">
-            <button id="startBtn">▶ شروع اسکن</button>
-            <button id="stopBtn" class="btn-stop" disabled>⏹ توقف</button>
+        <div class="card">
+            <div class="card-title"><span class="card-title-icon">📋</span><span>لاگ رویدادها</span></div>
+            <div class="log-box" id="logBox"></div>
         </div>
     </div>
 
-    <div class="card">
-        <div class="stats">
-            <div class="stat"><div class="stat-number" id="statTotal">0</div><div class="stat-label">کل IP</div></div>
-            <div class="stat"><div class="stat-number" id="statSuccess">0</div><div class="stat-label">سالم</div></div>
-            <div class="stat"><div class="stat-number" id="statFail">0</div><div class="stat-label">ناموفق</div></div>
+    <!-- ==================== AUTO ==================== -->
+    <div id="panel-auto" class="panel">
+        <div class="card">
+            <div class="card-title"><span class="card-title-icon">🤖</span><span>یابندهٔ خودکار IP فیلترنشده</span></div>
+            <p class="card-desc">اسکن هوشمند رنج‌های CDN برای پیدا کردن IP‌های قابل دسترس از شبکهٔ شما</p>
+            <div class="grid-3">
+                <div><label>🎯 CDN هدف</label><select id="autoCDN">
+                    <option value="cf_workers">Cloudflare Workers/Pages</option>
+                    <option value="cf_all">Cloudflare (همه رنج‌ها)</option>
+                    <option value="fastly">Fastly CDN</option>
+                    <option value="gcore">Gcore CDN</option>
+                </select></div>
+                <div><label>📊 حداکثر IP</label><input type="number" id="autoMax" value="20" min="1" max="500"></div>
+                <div><label>🔄 همزمانی</label><input type="number" id="autoConc" value="10" min="1" max="30"></div>
+            </div>
+            <div class="btn-group">
+                <button class="btn btn-primary" id="autoStartBtn" onclick="startAutoFind()">🤖 شروع جستجو</button>
+                <button class="btn btn-danger" id="autoStopBtn" onclick="stopAutoFind()" disabled>⏹ توقف</button>
+            </div>
         </div>
-        <div class="progress-bar"><div class="progress-fill" id="progressFill">0%</div></div>
+        <div class="stats-grid">
+            <div class="stat-card"><div class="stat-number" id="autoScanned">0</div><div class="stat-label">اسکن شده</div></div>
+            <div class="stat-card"><div class="stat-number lime" id="autoFound">0</div><div class="stat-label">یافت شده</div></div>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="autoProgress" style="width: 0%">0%</div></div>
+        <div class="card">
+            <div class="card-title"><span class="card-title-icon">✅</span><span>IP‌های یافت‌شده</span></div>
+            <div class="btn-group" style="margin: 0 0 12px;">
+                <button class="btn btn-success" onclick="copyAutoIPs()">📋 کپی همه</button>
+                <button class="btn btn-secondary" onclick="sendAutoToBPB()">⚙️ ارسال به BPB</button>
+                <button class="btn btn-secondary" onclick="sendAutoToScan()">🔍 به اسکنر</button>
+            </div>
+            <div class="results-box" id="autoResultsBox"></div>
+        </div>
     </div>
 
-    <div class="card">
-        <div style="display: flex; gap: 10px; margin-bottom: 12px; flex-wrap: wrap;">
-            <button id="copyBtn" disabled>📋 کپی فقط IP ها</button>
-            <button id="downloadBtn" disabled>💾 ذخیره فقط IP ها</button>
+    <!-- ==================== BPB ==================== -->
+    <div id="panel-bpb" class="panel">
+        <div class="card">
+            <div class="card-title"><span class="card-title-icon">⚙️</span><span>IP سفید (Clean IP) برای BPB Worker روی Cloudflare</span></div>
+            <p class="card-desc">خروجی آمادهٔ چسباندن در بخش <b>Clean IPs</b> پنل BPB. چون ورکر روی شبکهٔ Cloudflare اجرا می‌شود، فقط IP‌هایی که داخل رنج‌های رسمی Cloudflare هستند به‌عنوان IP سفید معتبرند.</p>
+            <div class="grid-2" style="margin-bottom: 16px;">
+                <div><label>🔢 حداکثر IP</label><input type="number" id="bpbMax" value="15" min="1" max="500"></div>
+                <div><label>📊 مرتب‌سازی</label><select id="bpbSort"><option value="ping">کمترین Ping</option><option value="order">ترتیب کشف</option></select></div>
+                <div><label>🔗 جداکننده</label><select id="bpbSep"><option value="comma">, کاما (مناسب BPB)</option><option value="newline">خط جدید</option></select></div>
+                <div><label>🧾 قالب خروجی</label><select id="bpbFmt"><option value="ip">فقط IP</option><option value="ipport">IP:Port</option></select></div>
+            </div>
+            <label class="check"><input type="checkbox" id="bpbOnlyCF" checked> فقط IP‌های Cloudflare (پیشنهادی برای ورکر)</label>
+            <label class="check"><input type="checkbox" id="bpbOnlyTLS"> فقط نتایج روی پورت‌های TLS (443، 8443، 2053، 2083، 2087، 2096)</label>
+            <button class="btn btn-primary" onclick="generateBPB()" style="margin-top: 6px;">✨ تولید IP سفید</button>
+            <div class="info-line" id="bpbInfo"></div>
+            <textarea id="bpbOut" class="out-box" rows="7" readonly placeholder="IP‌های سفید اینجا نمایش داده می‌شوند..." style="margin-top: 12px;"></textarea>
+            <div class="btn-group">
+                <button class="btn btn-success" onclick="copyBPB()">📋 کپی</button>
+                <button class="btn btn-secondary" onclick="downloadBPB()">💾 دانلود</button>
+            </div>
         </div>
-        <div class="result-box" id="resultBox">
-            <div style="text-align:center; color:#5c6e8c; padding: 30px;">منتظر شروع اسکن...</div>
+    </div>
+
+    <!-- ==================== TOOLS ==================== -->
+    <div id="panel-tools" class="panel">
+        <div class="card">
+            <div class="card-title"><span class="card-title-icon">🔄</span><span>تبدیل CIDR به لیست IP</span></div>
+            <div style="display: grid; grid-template-columns: 1fr auto; gap: 12px;">
+                <input type="text" id="cidrInput" placeholder="مثال: 104.16.0.0/20" onkeypress="if(event.key==='Enter') convertCIDR()">
+                <button class="btn btn-secondary" onclick="convertCIDR()">تبدیل</button>
+            </div>
+            <textarea id="cidrOutput" rows="6" readonly style="margin-top: 12px;"></textarea>
+            <div class="btn-group">
+                <button class="btn btn-success" onclick="copyCIDR()">📋 کپی</button>
+                <button class="btn btn-secondary" onclick="sendCIDRtoScan()">📤 به اسکنر</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-title"><span class="card-title-icon">🔗</span><span>تبدیل هوشمند BPB JSON به لینک VLESS (با Fragment)</span></div>
+            <p class="card-desc">فایل JSON خروجی BPB را بچسبانید؛ لینک VLESS با آدرس Fronting (پیش‌فرض chatgpt.com) و پشتیبانی از Fragment ساخته می‌شود.</p>
+            <div class="grid-2">
+                <div><label>🌐 آدرس اتصال (Fronting)</label><input type="text" id="vlAddr" value="chatgpt.com" spellcheck="false"></div>
+                <div><label>🔌 پورت</label><input type="number" id="vlPort" value="443" min="1" max="65535"></div>
+            </div>
+            <div class="btn-group" style="margin-top: 10px;">
+                <button class="btn btn-secondary" onclick="vlUseBestIP()">⭐ استفاده از بهترین IP سفید اسکن</button>
+                <button class="btn btn-secondary" onclick="document.getElementById('vlAddr').value='chatgpt.com'">↩ بازگشت به chatgpt.com</button>
+            </div>
+            <label style="margin-top: 16px;">فایل JSON را در کادر زیر وارد کنید:</label>
+            <textarea id="jsonInput" rows="9" spellcheck="false" placeholder='[{ "remarks": "...", "outbounds": [...] }]'></textarea>
+            <div class="btn-group">
+                <button class="btn btn-primary" onclick="convertJson()">⚡ پردازش و استخراج</button>
+                <button class="btn btn-success" onclick="copyAllVless()">📋 کپی همهٔ لینک‌ها</button>
+                <button class="btn btn-danger" onclick="clearVless()">🗑 پاک کردن</button>
+            </div>
+            <div id="vlessResults" style="margin-top: 16px; display: grid; gap: 10px;"></div>
+        </div>
+    </div>
+
+    <!-- ==================== RANGES ==================== -->
+    <div id="panel-ranges" class="panel">
+        <div class="card">
+            <div class="card-title"><span class="card-title-icon">☁️</span><span>رنج‌های Cloudflare + CDN</span></div>
+            <p class="card-desc">روی هر رنج کلیک کنید تا به لیست اسکنر اضافه شود.</p>
+            <div id="rangesGrid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px;"></div>
         </div>
     </div>
 
     <div class="footer">
-        🔔 بعد از اتمام اسکن، نوتیفیکیشن دریافت می‌کنید<br>
-        ⚡ نمایش لحظه‌ای IPهای پیدا شده | فایل خروجی: GT_CIPs_تاریخ.txt<br>
-        <strong style="color:#00f2fe;">طراحی و توسعه توسط Gholam Taksir</strong>
+        طراحی و توسعه توسط <strong>SalehFrame</strong> &nbsp;|&nbsp; نسخه 1.0 Professional<br>
+        <a href="https://github.com/SalehFrame" target="_blank" rel="noopener noreferrer">github.com/SalehFrame</a>
     </div>
 </div>
 
 <script>
-    const ipInput = document.getElementById('ipInput');
-    const fileInput = document.createElement('input');
-    fileInput.type = 'file';
-    fileInput.accept = '.txt';
-    fileInput.style.display = 'none';
-    document.body.appendChild(fileInput);
-    
-    const loadFileBtn = document.getElementById('loadFileBtn');
-    const prepareBtn = document.getElementById('prepareBtn');
-    const clearBtn = document.getElementById('clearBtn');
-    const presetSelect = document.getElementById('presetSelect');
-    const timeoutInput = document.getElementById('timeoutInput');
-    const concurrencyInput = document.getElementById('concurrencyInput');
-    const startBtn = document.getElementById('startBtn');
-    const stopBtn = document.getElementById('stopBtn');
-    const copyBtn = document.getElementById('copyBtn');
-    const downloadBtn = document.getElementById('downloadBtn');
-    const resultBox = document.getElementById('resultBox');
-    const statTotal = document.getElementById('statTotal');
-    const statSuccess = document.getElementById('statSuccess');
-    const statFail = document.getElementById('statFail');
-    const progressFill = document.getElementById('progressFill');
+// ========== داده‌ها ==========
+const CDN_RANGES = [
+    { name: "Cloudflare Workers 1", cidr: "104.16.0.0/20", sni: "workers.dev" },
+    { name: "Cloudflare Workers 2", cidr: "104.17.0.0/20", sni: "workers.dev" },
+    { name: "Cloudflare Workers 3", cidr: "104.18.0.0/20", sni: "pages.dev" },
+    { name: "Cloudflare Workers 4", cidr: "172.64.0.0/20", sni: "workers.dev" },
+    { name: "Cloudflare Workers 5", cidr: "172.65.0.0/20", sni: "workers.dev" },
+    { name: "Cloudflare Workers 6", cidr: "172.66.0.0/20", sni: "pages.dev" },
+    { name: "Cloudflare Global",    cidr: "188.114.96.0/22", sni: "cloudflare.com" },
+    { name: "Cloudflare 162.158",   cidr: "162.158.0.0/15", sni: "cloudflare.com" },
+    { name: "Cloudflare 141.101",   cidr: "141.101.64.0/18", sni: "cloudflare.com" },
+    { name: "Cloudflare 108.162",   cidr: "108.162.192.0/18", sni: "cloudflare.com" },
+    { name: "Cloudflare 198.41",    cidr: "198.41.128.0/17", sni: "cloudflare.com" },
+    { name: "Cloudflare 173.245",   cidr: "173.245.48.0/20", sni: "cloudflare.com" },
+    { name: "Fastly CDN", cidr: "151.101.0.0/20", sni: "fastly.com" },
+    { name: "Gcore CDN",  cidr: "92.223.80.0/22", sni: "gcore.com" },
+    { name: "Google DNS", cidr: "8.8.8.0/24", sni: "dns.google" }
+];
 
-    let scanning = false;
-    let stopRequested = false;
-    let currentIps = [];
-    let ipQueue = [];
-    let results = [];
-    let scannedCount = 0;
-    let successCount = 0;
-    let failCount = 0;
-    let activeWorkers = 0;
+const QUICK_RANGES = [
+    { name: "CF Workers 104.16", cidr: "104.16.0.0/20" },
+    { name: "CF Workers 172.64", cidr: "172.64.0.0/20" },
+    { name: "CF 162.158", cidr: "162.158.0.0/15" },
+    { name: "Fastly", cidr: "151.101.0.0/20" },
+    { name: "Gcore", cidr: "92.223.80.0/22" }
+];
 
-    const SNI_LIST = ['cloudflare.com', 'google.com', 'aparat.com'];
+const AUTO_SETS = {
+    cf_workers: ['104.16.0.0/20', '104.17.0.0/20', '172.64.0.0/20', '172.65.0.0/20'],
+    cf_all: ['104.16.0.0/20', '104.17.0.0/20', '172.64.0.0/20', '172.65.0.0/20', '188.114.96.0/22',
+             '162.158.0.0/15', '141.101.64.0/18', '108.162.192.0/18', '198.41.128.0/17', '173.245.48.0/20'],
+    fastly: ['151.101.0.0/20'],
+    gcore: ['92.223.80.0/22']
+};
 
-    function ipToInt(ip) {
-        return ip.split('.').reduce((int, oct) => (int << 8) + parseInt(oct), 0) >>> 0;
-    }
-    function intToIp(int) {
-        return [(int >>> 24) & 0xff, (int >>> 16) & 0xff, (int >>> 8) & 0xff, int & 0xff].join('.');
-    }
-    function expandRange(startIP, endIP) {
-        let start = ipToInt(startIP);
-        let end = ipToInt(endIP);
-        let res = [];
-        for (let i = start; i <= end && res.length < 500; i++) res.push(intToIp(i));
-        return res;
-    }
-    function cidrToIps(cidr) {
-        let [base, mask] = cidr.split('/');
-        mask = parseInt(mask);
-        if (isNaN(mask) || mask < 8 || mask > 32) return [];
-        let ipInt = ipToInt(base);
-        let networkMask = (0xFFFFFFFF << (32 - mask)) >>> 0;
-        let network = ipInt & networkMask;
-        let total = Math.pow(2, 32 - mask);
-        if (total > 2000) {
-            let ips = [];
-            let step = Math.floor(total / 200);
-            for (let i = 1; i < total - 1 && ips.length < 200; i += step) {
-                ips.push(intToIp(network + i));
-            }
-            return ips;
-        }
-        let ips = [];
-        for (let i = 1; i < total - 1 && ips.length < 500; i++) {
-            ips.push(intToIp(network + i));
-        }
+const PORTS = [
+    { num: 443,  name: "HTTPS",    tls: true },
+    { num: 80,   name: "HTTP",     tls: false },
+    { num: 8443, name: "Alt TLS",  tls: true },
+    { num: 8080, name: "Alt HTTP", tls: false },
+    { num: 2053, name: "CF TLS",   tls: true },
+    { num: 2083, name: "CF TLS",   tls: true },
+    { num: 2087, name: "CF TLS",   tls: true },
+    { num: 2096, name: "CF TLS",   tls: true },
+    { num: 8880, name: "Alt HTTP", tls: false }
+];
+const TLS_PORTS = new Set([443, 8443, 2053, 2083, 2087, 2096]);
+
+// ========== وضعیت ==========
+let selectedPorts = new Set([443, 80, 8443, 2053]);
+let scanSession = 0;
+let isScanning = false;
+let ipQueue = [];
+let scanResults = [];
+let scannedCount = 0, okCount = 0, failCount = 0, wsCount = 0, totalIPs = 0;
+let activeWorkers = 0;
+
+let autoResults = [];
+let autoSession = 0;
+let isAutoScanning = false;
+
+// ========== توابع کمکی ==========
+function esc(s) {
+    return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+function validIP(ip) {
+    const m = /^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/.exec(ip);
+    return !!m && m.slice(1).every(o => +o >= 0 && +o <= 255);
+}
+function ipToInt(ip) {
+    return ip.split('.').reduce((acc, oct) => ((acc << 8) + parseInt(oct, 10)) >>> 0, 0) >>> 0;
+}
+function intToIp(n) {
+    n = n >>> 0;
+    return [(n >>> 24) & 255, (n >>> 16) & 255, (n >>> 8) & 255, n & 255].join('.');
+}
+
+// نمونه‌گیری تصادفی از CIDR (هر بار IP‌های متفاوت، پوشش یکنواخت)
+function cidrToIPs(cidr, maxIPs = 300) {
+    let [base, maskStr] = cidr.trim().split('/');
+    let mask = parseInt(maskStr, 10);
+    if (!validIP(base) || isNaN(mask) || mask < 8 || mask > 32) return [];
+    const hostBits = 32 - mask;
+    const total = Math.pow(2, hostBits);
+    const net = mask === 0 ? 0 : ((ipToInt(base) >>> hostBits) << hostBits) >>> 0;
+    if (mask === 32) return [base];
+    const first = 1, last = total - 2;
+    const usable = last - first + 1;
+    if (usable <= 0) return [];
+    const ips = [];
+    if (usable <= maxIPs) {
+        for (let i = first; i <= last; i++) ips.push(intToIp(net + i));
         return ips;
     }
-
-    function prepareIpList() {
-        let text = ipInput.value;
-        let lines = text.split(/\r?\n/);
-        let ips = [];
-        for (let line of lines) {
-            line = line.trim();
-            let ipMatch = line.match(/\b(?:\d{1,3}\.){3}\d{1,3}\b/);
-            if (ipMatch) {
-                ips.push(ipMatch[0]);
-            }
-        }
-        let unique = [...new Set(ips)];
-        unique.sort((a,b) => a.localeCompare(b, undefined, {numeric: true}));
-        ipInput.value = unique.join('\n');
-        if (unique.length) {
-            alert(`${unique.length} آی‌پی آماده شد.`);
-        } else {
-            alert("آی‌پی معتبری یافت نشد.");
-        }
-        return unique;
+    const bucket = usable / maxIPs;
+    for (let k = 0; k < maxIPs; k++) {
+        const off = first + Math.floor(k * bucket + Math.random() * bucket);
+        ips.push(intToIp(net + Math.min(off, last)));
     }
+    return ips;
+}
 
-    function parseRangesFromText(text) {
-        let lines = text.split(/\r?\n/);
-        let raw = [];
-        for (let line of lines) {
-            line = line.trim();
-            if (!line || line.startsWith("#")) continue;
-            if (line.includes('-') && !line.includes('/')) {
-                let [s, e] = line.split('-');
-                if (s && e) raw.push(...expandRange(s.trim(), e.trim()));
-            } else if (line.includes('/')) {
-                raw.push(...cidrToIps(line));
-            } else if (/^(\d{1,3}\.){3}\d{1,3}$/.test(line)) {
-                raw.push(line);
-            }
+function getPerCidr() {
+    return Math.min(2000, Math.max(10, parseInt(document.getElementById('perCidr').value) || 300));
+}
+
+function parseIPList(text, perCidr = 300) {
+    let ips = [];
+    for (let line of text.split(/\r?\n/)) {
+        line = line.trim();
+        if (!line || line.startsWith('#')) continue;
+        if (line.includes('/')) ips.push(...cidrToIPs(line, perCidr));
+        else if (validIP(line)) ips.push(line);
+    }
+    return [...new Set(ips)];
+}
+
+function log(msg, type = 'info') {
+    const box = document.getElementById('logBox');
+    const time = new Date().toLocaleTimeString('en-US', { hour12: false });
+    const div = document.createElement('div');
+    div.className = 'log-line';
+    div.innerHTML = `<span class="log-time">[${time}]</span><span class="log-msg ${type}">${esc(msg)}</span>`;
+    box.appendChild(div);
+    box.scrollTop = box.scrollHeight;
+    while (box.children.length > 150) box.removeChild(box.firstChild);
+}
+
+async function copyText(text) {
+    try {
+        await navigator.clipboard.writeText(text);
+        return true;
+    } catch (e) {
+        try {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.cssText = 'position:fixed;opacity:0;top:0;left:0;';
+            document.body.appendChild(ta);
+            ta.select();
+            const ok = document.execCommand('copy');
+            ta.remove();
+            return ok;
+        } catch (e2) { return false; }
+    }
+}
+
+function download(name, text, type = 'text/plain') {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([text], { type: type + ';charset=utf-8' }));
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+function stamp() {
+    return new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-');
+}
+
+// ========== ذخیرهٔ تنظیمات ==========
+function saveSettings() {
+    try {
+        localStorage.setItem('salehframe_scanner', JSON.stringify({
+            ports: [...selectedPorts],
+            timeout: document.getElementById('timeout').value,
+            concurrency: document.getElementById('concurrency').value,
+            perCidr: document.getElementById('perCidr').value
+        }));
+    } catch (e) {}
+}
+function loadSettings() {
+    try {
+        const s = JSON.parse(localStorage.getItem('salehframe_scanner') || 'null');
+        if (!s) return;
+        if (Array.isArray(s.ports) && s.ports.length) selectedPorts = new Set(s.ports.filter(p => p > 0 && p < 65536));
+        if (s.timeout) document.getElementById('timeout').value = s.timeout;
+        if (s.concurrency) document.getElementById('concurrency').value = s.concurrency;
+        if (s.perCidr) document.getElementById('perCidr').value = s.perCidr;
+    } catch (e) {}
+}
+
+// ========== آمار و نتایج ==========
+function updateStats() {
+    document.getElementById('statTotal').textContent = totalIPs;
+    document.getElementById('statOk').textContent = okCount;
+    document.getElementById('statFail').textContent = failCount;
+    document.getElementById('statWs').textContent = wsCount;
+    const pings = scanResults.map(r => r.ping).filter(p => p != null);
+    document.getElementById('statBest').textContent = pings.length ? Math.min(...pings) : '—';
+    const percent = totalIPs ? Math.round((scannedCount / totalIPs) * 100) : 0;
+    const fill = document.getElementById('progressFill');
+    fill.style.width = percent + '%';
+    fill.textContent = percent + '%';
+}
+
+function sortedResults(list, mode) {
+    const arr = [...list];
+    if (mode === 'ping') arr.sort((a, b) => (a.ping ?? 99999) - (b.ping ?? 99999));
+    return arr;
+}
+
+function makeRow(r, showPort = true) {
+    const row = document.createElement('div');
+    row.className = 'result-row';
+    row.title = 'کلیک برای کپی IP';
+    row.onclick = async () => {
+        if (await copyText(r.ip)) {
+            row.classList.add('copied');
+            setTimeout(() => row.classList.remove('copied'), 800);
         }
-        return [...new Set(raw)];
-    }
+    };
+    row.innerHTML = `
+        <span class="result-ip">${esc(r.ip)}</span>
+        <span class="result-port">${showPort ? ':' + esc(r.port) : ''}</span>
+        <span class="result-ping">${esc(r.ping)}ms</span>
+        <span class="result-badge ${r.ws ? 'badge-ws' : 'badge-tcp'}">${r.ws ? 'WS' : 'TCP'}</span>
+        ${r.tls ? '<span class="result-badge badge-tls">TLS</span>' : '<span></span>'}
+    `;
+    return row;
+}
 
-    function testIp(ip) {
-        return new Promise((resolve) => {
-            const start = performance.now();
-            const timeout = parseInt(timeoutInput.value) || 4500;
-            let ws = null;
-            let tid = setTimeout(() => {
-                if (ws) try { ws.close(); } catch(e) {}
-                resolve({ success: false, ping: null });
-            }, timeout);
-            try {
-                ws = new WebSocket(`wss://${ip}:443`);
-                ws.onopen = () => finish(true);
-                ws.onerror = () => finish(true);
-                ws.onclose = () => finish(true);
-            } catch(e) {
-                finish(false);
-            }
-            function finish(success) {
-                clearTimeout(tid);
-                let ping = Math.round(performance.now() - start);
-                if (ws) try { ws.close(); } catch(e) {}
-                resolve({ success: success, ping: success ? ping : null });
-            }
-        });
-    }
-
-    async function findBestSni(ip) {
-        let bestSni = null;
-        let bestPing = Infinity;
-        
-        for (let sni of SNI_LIST) {
-            let result = await testIp(ip);
-            if (result.success && result.ping < bestPing) {
-                bestPing = result.ping;
-                bestSni = sni;
-            }
-        }
-        
-        if (bestSni) {
-            return { sni: bestSni, ping: bestPing };
-        }
-        return null;
-    }
-
-    // تابع اضافه کردن لحظه‌ای IP به جدول
-    function addIpToTable(ip, sni, ping) {
-        results.push({ ip: ip, sni: sni, ping: ping });
-        refreshTableDisplay();
-    }
-
-    function refreshTableDisplay() {
-        let sorted = [...results].sort((a,b) => a.ping - b.ping);
-        if (sorted.length === 0) {
-            if (!scanning) {
-                resultBox.innerHTML = '<div style="text-align:center; color:#5c6e8c; padding: 30px;">⏳ هنوز IP سالمی پیدا نشده</div>';
-            } else {
-                resultBox.innerHTML = '<div style="text-align:center; color:#5c6e8c; padding: 30px;">🔍 در حال اسکن...</div>';
-            }
+let renderPending = false;
+function renderResults() {
+    if (renderPending) return;
+    renderPending = true;
+    requestAnimationFrame(() => {
+        renderPending = false;
+        const filter = document.getElementById('filterSelect').value;
+        const sortMode = document.getElementById('sortSelect').value;
+        let filtered = scanResults.filter(r => filter === 'ws' ? r.ws : filter === 'tls' ? r.tls : true);
+        filtered = sortedResults(filtered, sortMode);
+        const box = document.getElementById('resultsBox');
+        if (!filtered.length) {
+            box.innerHTML = '<div class="log-line"><span class="log-time">—</span><span class="log-msg info">نتیجه‌ای یافت نشد</span></div>';
             return;
         }
-        
-        let html = '';
-        for (let r of sorted) {
-            html += `<div class="ip-item">
-                        <span class="ip-text">${r.ip}</span>
-                        <span class="sni-text">🎯 SNI: ${r.sni}</span>
-                        <span class="ip-ping">${r.ping} ms</span>
-                        <span class="badge">✓ سالم</span>
-                     </div>`;
-        }
-        resultBox.innerHTML = html;
-    }
-
-    async function worker() {
-        while (scanning && !stopRequested && ipQueue.length > 0) {
-            let ip = ipQueue.shift();
-            if (!ip) break;
-            activeWorkers++;
-            
-            let result = await testIp(ip);
-            
-            if (result.success) {
-                let best = await findBestSni(ip);
-                if (best) {
-                    successCount++;
-                    // اضافه کردن لحظه‌ای به جدول
-                    addIpToTable(ip, best.sni, best.ping);
-                } else {
-                    successCount++;
-                    addIpToTable(ip, SNI_LIST[0], result.ping);
-                }
-            } else {
-                failCount++;
-            }
-            
-            scannedCount++;
-            updateStatsAndProgress();
-            activeWorkers--;
-        }
-        if (activeWorkers === 0 && scanning && !stopRequested) {
-            finishScan();
-        }
-    }
-
-    function updateStatsAndProgress() {
-        let total = currentIps.length;
-        let percent = total ? (scannedCount / total) * 100 : 0;
-        progressFill.style.width = percent + "%";
-        progressFill.innerText = Math.round(percent) + "%";
-        statTotal.innerText = total;
-        statSuccess.innerText = successCount;
-        statFail.innerText = failCount;
-    }
-
-    function sendNotification() {
-        if (!("Notification" in window)) return;
-        if (Notification.permission === "granted") {
-            new Notification("✅ اسکن IP تمام شد!", {
-                body: `${successCount} IP سالم پیدا شد.`,
-                icon: "https://cdn-icons-png.flaticon.com/512/1828/1828884.png"
-            });
-        } else if (Notification.permission !== "denied") {
-            Notification.requestPermission();
-        }
-    }
-
-    function getTodayDate() {
-        let today = new Date();
-        let year = today.getFullYear();
-        let month = String(today.getMonth() + 1).padStart(2, '0');
-        let day = String(today.getDate()).padStart(2, '0');
-        return `${year}-${month}-${day}`;
-    }
-
-    function startScan() {
-        let text = ipInput.value.trim();
-        if (!text) { alert("لطفاً لیست IP وارد کنید"); return; }
-        
-        currentIps = parseRangesFromText(text);
-        if (currentIps.length === 0) { alert("IP معتبری یافت نشد"); return; }
-        
-        ipInput.value = currentIps.join('\n');
-        
-        scanning = true;
-        stopRequested = false;
-        scannedCount = 0;
-        successCount = 0;
-        failCount = 0;
-        results = [];
-        ipQueue = [...currentIps];
-        
-        startBtn.disabled = true;
-        stopBtn.disabled = false;
-        ipInput.disabled = true;
-        
-        refreshTableDisplay();
-        updateStatsAndProgress();
-        
-        let conc = parseInt(concurrencyInput.value) || 10;
-        for (let i = 0; i < conc; i++) worker();
-    }
-
-    function finishScan() {
-        scanning = false;
-        startBtn.disabled = false;
-        stopBtn.disabled = true;
-        ipInput.disabled = false;
-        updateStatsAndProgress();
-        refreshTableDisplay();
-        sendNotification();
-        alert(`✅ اسکن تمام شد!\nسالم: ${successCount} | ناموفق: ${failCount}`);
-    }
-
-    function stopScan() {
-        if (!scanning) return;
-        stopRequested = true;
-        scanning = false;
-        startBtn.disabled = false;
-        stopBtn.disabled = true;
-        ipInput.disabled = false;
-        updateStatsAndProgress();
-    }
-
-    function getResultsText() {
-        let sorted = [...results].sort((a,b) => a.ping - b.ping);
-        return sorted.map(r => r.ip).join('\n');
-    }
-
-    function copyResults() {
-        let txt = getResultsText();
-        if (!txt) return;
-        navigator.clipboard.writeText(txt);
-        alert(`${results.length} IP کپی شد`);
-    }
-
-    function downloadResults() {
-        let txt = getResultsText();
-        if (!txt) return;
-        let date = getTodayDate();
-        let blob = new Blob([txt], {type: 'text/plain'});
-        let a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
-        a.download = `GT_CIPs_${date}.txt`;
-        a.click();
-        URL.revokeObjectURL(a.href);
-    }
-
-    presetSelect.addEventListener('change', function() {
-        let val = this.value;
-        if (!val) return;
-        
-        let newIps = [];
-        if (val === 'preset_irancell') {
-            newIps.push(...cidrToIps('185.200.232.0/24'));
-            newIps.push(...cidrToIps('185.200.233.0/24'));
-        } else if (val === 'preset_hamrah') {
-            newIps.push(...cidrToIps('194.225.0.0/16'));
-            newIps.push(...cidrToIps('217.219.0.0/16'));
-        } else if (val === 'preset_saman') {
-            newIps.push(...cidrToIps('185.143.232.0/24'));
-            newIps.push(...cidrToIps('185.143.233.0/24'));
-            newIps.push(...cidrToIps('5.134.192.0/20'));
-        } else if (val === 'preset_rightel') {
-            newIps.push(...cidrToIps('89.35.64.0/19'));
-            newIps.push(...cidrToIps('89.41.192.0/19'));
-            newIps.push(...cidrToIps('185.112.32.0/22'));
-        } else if (val === 'preset_cdn') {
-            newIps.push(...cidrToIps('1.1.1.0/24'));
-            newIps.push(...cidrToIps('8.8.8.0/24'));
-            newIps.push(...cidrToIps('4.2.2.0/24'));
-            newIps.push(...cidrToIps('208.67.222.0/24'));
-        } else if (val === 'preset_all') {
-            newIps.push(...cidrToIps('185.200.232.0/24'));
-            newIps.push(...cidrToIps('185.200.233.0/24'));
-            newIps.push(...cidrToIps('194.225.0.0/16'));
-            newIps.push(...cidrToIps('217.219.0.0/16'));
-            newIps.push(...cidrToIps('185.143.232.0/24'));
-            newIps.push(...cidrToIps('185.143.233.0/24'));
-            newIps.push(...cidrToIps('5.134.192.0/20'));
-            newIps.push(...cidrToIps('89.35.64.0/19'));
-            newIps.push(...cidrToIps('89.41.192.0/19'));
-            newIps.push(...cidrToIps('185.112.32.0/22'));
-            newIps.push(...cidrToIps('1.1.1.0/24'));
-            newIps.push(...cidrToIps('8.8.8.0/24'));
-            newIps.push(...cidrToIps('4.2.2.0/24'));
-            newIps.push(...cidrToIps('208.67.222.0/24'));
-        }
-        
-        if (newIps.length) {
-            let unique = [...new Set(newIps)];
-            ipInput.value = unique.join('\n');
-            alert(`${unique.length} IP از رنج انتخاب شده اضافه شد.`);
-        }
-        this.value = '';
+        const frag = document.createDocumentFragment();
+        filtered.slice(0, 500).forEach(r => frag.appendChild(makeRow(r)));
+        box.innerHTML = '';
+        box.appendChild(frag);
     });
+}
 
-    if ("Notification" in window && Notification.permission === "default") {
-        Notification.requestPermission();
-    }
+function addResult(r) {
+    scanResults.push(r);
+    renderResults();
+}
 
-    loadFileBtn.addEventListener('click', () => fileInput.click());
-    fileInput.addEventListener('change', (e) => {
-        let file = e.target.files[0];
-        if (!file) return;
-        let reader = new FileReader();
-        reader.onload = (ev) => { 
-            ipInput.value = ev.target.result;
-            alert('فایل بارگذاری شد. حالا دکمه "آماده‌سازی لیست" را بزنید.');
+function clearResults() {
+    scanResults = [];
+    scannedCount = okCount = failCount = wsCount = totalIPs = 0;
+    updateStats();
+    renderResults();
+    log('نتایج پاک شد', 'warning');
+}
+
+// ========== تست یک IP ==========
+function testIP(ip, port, timeout) {
+    const start = performance.now();
+    const isTLS = TLS_PORTS.has(port);
+    const proto = isTLS ? 'wss' : 'ws';
+    return new Promise(resolve => {
+        let done = false, ws = null;
+        const finish = (res) => {
+            if (done) return;
+            done = true;
+            clearTimeout(tid);
+            try { if (ws) ws.close(); } catch (e) {}
+            resolve(res);
         };
-        reader.readAsText(file);
-        fileInput.value = '';
+        const tid = setTimeout(() => finish({ ok: false, ip, port, ping: null, ws: false, tls: isTLS }), timeout);
+        try {
+            ws = new WebSocket(`${proto}://${ip}:${port}/`);
+            ws.onopen = () => finish({ ok: true, ip, port, ping: Math.round(performance.now() - start), ws: true, tls: isTLS });
+            ws.onerror = () => finish({ ok: true, ip, port, ping: Math.round(performance.now() - start), ws: false, tls: isTLS });
+            ws.onclose = (e) => {
+                if (e.code === 1006 && !done) finish({ ok: false, ip, port, ping: null, ws: false, tls: isTLS });
+            };
+        } catch (e) {
+            finish({ ok: false, ip, port, ping: null, ws: false, tls: isTLS });
+        }
     });
-    prepareBtn.addEventListener('click', prepareIpList);
-    clearBtn.addEventListener('click', () => { ipInput.value = ''; });
-    startBtn.addEventListener('click', startScan);
-    stopBtn.addEventListener('click', stopScan);
-    copyBtn.addEventListener('click', copyResults);
-    downloadBtn.addEventListener('click', downloadResults);
+}
+
+function scanFinished(session) {
+    if (session !== scanSession || !isScanning) return;
+    isScanning = false;
+    document.getElementById('startBtn').disabled = false;
+    document.getElementById('stopBtn').disabled = true;
+    log(`✅ اسکن کامل شد — ${okCount} IP موفق از ${totalIPs}`, 'success');
+}
+
+async function scanWorker(session, ports, timeout) {
+    activeWorkers++;
+    while (session === scanSession && isScanning && ipQueue.length > 0) {
+        const ip = ipQueue.shift();
+        if (!ip) break;
+        let best = null;
+        for (const port of ports) {
+            if (session !== scanSession || !isScanning) break;
+            const res = await testIP(ip, port, timeout);
+            if (res.ok && (!best || res.ping < best.ping)) best = res;
+        }
+        if (session !== scanSession) return;
+        if (best) {
+            okCount++;
+            if (best.ws) wsCount++;
+            addResult(best);
+            log(`✓ ${best.ip}:${best.port} — ${best.ping}ms${best.ws ? ' (WS)' : ' (TCP)'}`, 'success');
+        } else {
+            failCount++;
+        }
+        scannedCount++;
+        updateStats();
+    }
+    activeWorkers--;
+    if (activeWorkers === 0) scanFinished(session);
+}
+
+function startScan() {
+    const text = document.getElementById('ipInput').value;
+    if (!text.trim()) { alert('لطفاً IP یا CIDR وارد کنید'); return; }
+    const ips = parseIPList(text, getPerCidr());
+    if (!ips.length) { alert('IP معتبری یافت نشد'); return; }
+    const ports = [...selectedPorts];
+    if (!ports.length) { alert('حداقل یک پورت انتخاب کنید'); return; }
+    const timeout = Math.max(500, parseInt(document.getElementById('timeout').value) || 4000);
+    const concurrency = Math.min(Math.max(parseInt(document.getElementById('concurrency').value) || 15, 1), 40);
+    saveSettings();
+
+    scanSession++;
+    const session = scanSession;
+    isScanning = true;
+    scanResults = [];
+    scannedCount = okCount = failCount = wsCount = 0;
+    ipQueue = [...ips];
+    totalIPs = ips.length;
+    activeWorkers = 0;
+
+    document.getElementById('startBtn').disabled = true;
+    document.getElementById('stopBtn').disabled = false;
+    document.getElementById('resultsBox').innerHTML = '<div class="log-line"><span class="log-time">—</span><span class="log-msg info">در حال اسکن...</span></div>';
+    updateStats();
+    log(`شروع اسکن ${totalIPs} IP با ${ports.length} پورت`, 'info');
+
+    for (let i = 0; i < concurrency; i++) scanWorker(session, ports, timeout);
+}
+
+function stopScan() {
+    scanSession++;
+    isScanning = false;
+    activeWorkers = 0;
+    ipQueue = [];
+    document.getElementById('startBtn').disabled = false;
+    document.getElementById('stopBtn').disabled = true;
+    log('اسکن متوقف شد', 'warning');
+}
+
+// ========== کپی و دانلود نتایج ==========
+async function copyAllIPs() {
+    const ips = [...new Set(sortedResults(scanResults, 'ping').map(r => r.ip))].join('\n');
+    if (!ips) return log('نتیجه‌ای برای کپی وجود ندارد', 'warning');
+    if (await copyText(ips)) log(`${ips.split('\n').length} IP کپی شد`, 'success');
+}
+async function copySortedIPs() {
+    const txt = sortedResults(scanResults, 'ping').map(r => `${r.ip}:${r.port} — ${r.ping}ms`).join('\n');
+    if (!txt) return log('نتیجه‌ای برای کپی وجود ندارد', 'warning');
+    if (await copyText(txt)) log('لیست مرتب‌شده کپی شد', 'success');
+}
+function downloadIPs() {
+    const ips = [...new Set(sortedResults(scanResults, 'ping').map(r => r.ip))].join('\n');
+    if (ips) download(`salehframe_ips_${stamp()}.txt`, ips);
+}
+function downloadCSV() {
+    if (!scanResults.length) return;
+    const rows = ['ip,port,ping_ms,websocket,tls'];
+    sortedResults(scanResults, 'ping').forEach(r => rows.push(`${r.ip},${r.port},${r.ping},${r.ws},${r.tls}`));
+    download(`salehframe_scan_${stamp()}.csv`, rows.join('\n'), 'text/csv');
+}
+
+// ========== یافتن خودکار ==========
+async function autoWorker(session, queue, maxFound, timeout, state) {
+    while (session === autoSession && isAutoScanning && queue.length && state.found < maxFound) {
+        const ip = queue.shift();
+        const res = await testIP(ip, 443, timeout);
+        if (session !== autoSession) return;
+        state.scanned++;
+        document.getElementById('autoScanned').textContent = state.scanned;
+        const pct = Math.min(100, Math.round((state.scanned / state.total) * 100));
+        const fill = document.getElementById('autoProgress');
+        fill.style.width = pct + '%';
+        fill.textContent = pct + '%';
+        if (res.ok && state.found < maxFound) {
+            state.found++;
+            autoResults.push({ ip: res.ip, port: res.port, ping: res.ping, ws: res.ws, tls: res.tls });
+            document.getElementById('autoFound').textContent = state.found;
+            const box = document.getElementById('autoResultsBox');
+            if (state.found === 1) box.innerHTML = '';
+            box.appendChild(makeRow(res));
+        }
+    }
+    state.workers--;
+    if (state.workers === 0 && session === autoSession && isAutoScanning) {
+        isAutoScanning = false;
+        document.getElementById('autoStartBtn').disabled = false;
+        document.getElementById('autoStopBtn').disabled = true;
+        log(`🤖 جستجوی خودکار تمام شد — ${state.found} IP پیدا شد`, 'success');
+    }
+}
+
+function startAutoFind() {
+    const ranges = AUTO_SETS[document.getElementById('autoCDN').value] || [];
+    const maxFound = Math.max(1, parseInt(document.getElementById('autoMax').value) || 20);
+    const conc = Math.min(30, Math.max(1, parseInt(document.getElementById('autoConc').value) || 10));
+    const timeout = Math.max(500, parseInt(document.getElementById('timeout').value) || 4000);
+
+    let queue = [];
+    ranges.forEach(r => queue.push(...cidrToIPs(r, 100)));
+    queue = queue.sort(() => Math.random() - 0.5);
+    if (!queue.length) return;
+
+    autoSession++;
+    const session = autoSession;
+    autoResults = [];
+    isAutoScanning = true;
+    const state = { found: 0, scanned: 0, total: queue.length, workers: conc };
+
+    document.getElementById('autoStartBtn').disabled = true;
+    document.getElementById('autoStopBtn').disabled = false;
+    document.getElementById('autoResultsBox').innerHTML = '<div class="log-line"><span class="log-time">—</span><span class="log-msg info">در حال جستجو...</span></div>';
+    document.getElementById('autoScanned').textContent = '0';
+    document.getElementById('autoFound').textContent = '0';
+    document.getElementById('autoProgress').style.width = '0%';
+    document.getElementById('autoProgress').textContent = '0%';
+    log(`🤖 جستجوی خودکار شروع شد — ${queue.length} IP`, 'info');
+
+    for (let i = 0; i < conc; i++) autoWorker(session, queue, maxFound, timeout, state);
+}
+function stopAutoFind() {
+    autoSession++;
+    isAutoScanning = false;
+    document.getElementById('autoStartBtn').disabled = false;
+    document.getElementById('autoStopBtn').disabled = true;
+    log('جستجوی خودکار متوقف شد', 'warning');
+}
+async function copyAutoIPs() {
+    const ips = autoResults.map(r => r.ip).join('\n');
+    if (ips && await copyText(ips)) log(`${autoResults.length} IP کپی شد`, 'success');
+}
+function sendAutoToBPB() {
+    if (!autoResults.length) return log('ابتدا جستجوی خودکار را اجرا کنید', 'warning');
+    const known = new Set(scanResults.map(r => r.ip));
+    scanResults = [...scanResults, ...autoResults.filter(r => !known.has(r.ip))];
+    renderResults();
+    switchTab('bpb');
+    generateBPB();
+}
+function sendAutoToScan() {
+    if (!autoResults.length) return log('ابتدا جستجوی خودکار را اجرا کنید', 'warning');
+    document.getElementById('ipInput').value = autoResults.map(r => r.ip).join('\n');
+    switchTab('scan');
+}
+
+// ========== BPB (Clean IP برای Cloudflare Worker) ==========
+const CF_NETS = ['173.245.48.0/20', '103.21.244.0/22', '103.22.200.0/22', '103.31.4.0/22', '141.101.64.0/18',
+    '108.162.192.0/18', '190.93.240.0/20', '188.114.96.0/20', '197.234.240.0/22', '198.41.128.0/17',
+    '162.158.0.0/15', '104.16.0.0/13', '104.24.0.0/14', '172.64.0.0/13', '131.0.72.0/22'
+].map(c => { const [b, m] = c.split('/'); const h = 32 - (+m); return { net: ((ipToInt(b) >>> h) << h) >>> 0, h }; });
+
+function isCloudflareIP(ip) {
+    if (!validIP(ip)) return false;
+    const n = ipToInt(ip);
+    return CF_NETS.some(c => (((n >>> c.h) << c.h) >>> 0) === c.net);
+}
+
+function getBPBList() {
+    const max = Math.max(1, parseInt(document.getElementById('bpbMax').value) || 15);
+    const sortType = document.getElementById('bpbSort').value;
+    const onlyCF = document.getElementById('bpbOnlyCF').checked;
+    const onlyTLS = document.getElementById('bpbOnlyTLS').checked;
+    let list = sortedResults(scanResults, sortType);
+    const total = list.length;
+    if (onlyCF) list = list.filter(r => isCloudflareIP(r.ip));
+    if (onlyTLS) list = list.filter(r => r.tls);
+    const seen = new Set(), out = [];
+    for (const r of list) {
+        if (seen.has(r.ip)) continue;
+        seen.add(r.ip);
+        out.push(r);
+        if (out.length >= max) break;
+    }
+    return { items: out, total, matched: seen.size };
+}
+
+function generateBPB() {
+    const sep = document.getElementById('bpbSep').value === 'newline' ? '\n' : ',';
+    const fmt = document.getElementById('bpbFmt').value;
+    const { items, total } = getBPBList();
+    document.getElementById('bpbOut').value = items.map(r => fmt === 'ipport' ? `${r.ip}:${r.port}` : r.ip).join(sep);
+    const info = document.getElementById('bpbInfo');
+    if (!total) info.textContent = 'ابتدا در تب اسکنر یا یافتن خودکار اسکن انجام دهید.';
+    else if (!items.length) info.textContent = `از ${total} نتیجه، هیچ IP مطابق فیلترها نبود. فیلتر «فقط Cloudflare» را بررسی کنید یا رنج Cloudflare اسکن کنید.`;
+    else info.textContent = `✅ ${items.length} IP سفید آماده شد (از ${total} نتیجهٔ اسکن).`;
+    if (!total) log('برای خروجی BPB ابتدا اسکن انجام دهید', 'warning');
+}
+async function copyBPB() {
+    const txt = document.getElementById('bpbOut').value;
+    if (txt && await copyText(txt)) log('IP‌های سفید کپی شد', 'success');
+}
+function downloadBPB() {
+    const txt = document.getElementById('bpbOut').value;
+    if (txt) download('bpb_clean_ips.txt', txt);
+}
+
+// ========== مبدل BPB JSON → VLESS ==========
+let vlessLinks = [];
+function vlUseBestIP() {
+    const best = sortedResults(scanResults, 'ping').find(r => isCloudflareIP(r.ip)) || sortedResults(scanResults, 'ping')[0];
+    if (!best) return log('ابتدا اسکن انجام دهید تا بهترین IP مشخص شود', 'warning');
+    document.getElementById('vlAddr').value = best.ip;
+    log(`آدرس مبدل روی ${best.ip} تنظیم شد`, 'success');
+}
+function convertJson() {
+    const input = document.getElementById('jsonInput').value.trim();
+    if (!input) return alert('ابتدا JSON را وارد کنید');
+    const addr = document.getElementById('vlAddr').value.trim() || 'chatgpt.com';
+    const port = parseInt(document.getElementById('vlPort').value) || 443;
+    let data;
+    try { data = JSON.parse(input); }
+    catch (e) { return alert('خطا در تحلیل JSON. مطمئن شوید متن را به‌طور کامل کپی کرده‌اید.'); }
+    if (!Array.isArray(data)) data = [data];
+
+    clearVless();
+    data.forEach((item, index) => {
+        try {
+            const vo = (item.outbounds || []).find(o => o.protocol === 'vless');
+            if (!vo) return;
+            const uuid = vo.settings.vnext[0].users[0].id;
+            const ss = vo.streamSettings || {};
+            const ws = ss.wsSettings || {};
+            const tls = ss.tlsSettings || {};
+            const remark = item.remarks || `Config ${index + 1}`;
+            const host = ws.host || (ws.headers && ws.headers.Host) || tls.serverName || '';
+            const sni = tls.serverName || host;
+            let fragmentParam = '';
+            const f = ss.sockopt && ss.sockopt.fragment;
+            if (f) fragmentParam = `&fragment=${f.packets},${f.length},${f.interval}`;
+            const link = `vless://${uuid}@${addr}:${port}?encryption=none&security=tls&sni=${encodeURIComponent(sni)}&fp=${tls.fingerprint || 'chrome'}&type=ws&host=${encodeURIComponent(host)}&path=${encodeURIComponent(ws.path || '/')}${fragmentParam}#${encodeURIComponent(remark)}`;
+            vlessLinks.push(link);
+            addVlessCard(remark, link);
+        } catch (e) { console.error('config', index, e); }
+    });
+    if (!vlessLinks.length) alert('هیچ پروتکل VLESS در این فایل پیدا نشد.');
+    else log(`${vlessLinks.length} لینک VLESS ساخته شد`, 'success');
+}
+function addVlessCard(remark, link) {
+    const card = document.createElement('div');
+    card.className = 'vl-card';
+    const body = document.createElement('div'); body.className = 'vl-body';
+    const h = document.createElement('h4'); h.textContent = remark;
+    const code = document.createElement('code'); code.textContent = link;
+    body.append(h, code);
+    const btn = document.createElement('button');
+    btn.className = 'btn btn-secondary'; btn.textContent = '📋 کپی لینک';
+    btn.onclick = async () => {
+        if (await copyText(link)) {
+            btn.textContent = 'کپی شد ✅';
+            setTimeout(() => btn.textContent = '📋 کپی لینک', 1800);
+        }
+    };
+    card.append(body, btn);
+    document.getElementById('vlessResults').appendChild(card);
+}
+async function copyAllVless() {
+    if (!vlessLinks.length) return log('ابتدا JSON را پردازش کنید', 'warning');
+    if (await copyText(vlessLinks.join('\n'))) log(`${vlessLinks.length} لینک کپی شد`, 'success');
+}
+function clearVless() {
+    vlessLinks = [];
+    document.getElementById('vlessResults').innerHTML = '';
+}
+
+// ========== ابزارها ==========
+function convertCIDR() {
+    const cidr = document.getElementById('cidrInput').value.trim();
+    if (!cidr) return;
+    const ips = cidrToIPs(cidr, getPerCidr());
+    if (!ips.length) { alert('CIDR نامعتبر است (مثال: 104.16.0.0/20)'); return; }
+    document.getElementById('cidrOutput').value = ips.join('\n');
+    log(`CIDR ${cidr} → ${ips.length} IP`, 'info');
+}
+async function copyCIDR() {
+    const txt = document.getElementById('cidrOutput').value;
+    if (txt) await copyText(txt);
+}
+function sendCIDRtoScan() {
+    const txt = document.getElementById('cidrOutput').value;
+    if (txt) document.getElementById('ipInput').value = txt;
+    switchTab('scan');
+}
+
+// ========== رنج‌ها ==========
+function buildRangesGrid() {
+    const grid = document.getElementById('rangesGrid');
+    grid.innerHTML = '';
+    CDN_RANGES.forEach(r => {
+        const div = document.createElement('div');
+        div.className = 'port-card';
+        div.innerHTML = `<div class="port-num" style="font-size:12px;">${esc(r.name)}</div>
+            <div class="port-name" style="font-family:'JetBrains Mono',monospace;font-size:11px;">${esc(r.cidr)}</div>
+            ${r.sni ? `<div style="font-size:9px;color:var(--warning);margin-top:3px;">SNI: ${esc(r.sni)}</div>` : ''}`;
+        div.onclick = () => {
+            const ta = document.getElementById('ipInput');
+            const lines = ta.value.split('\n').map(s => s.trim());
+            if (!lines.includes(r.cidr)) ta.value = ta.value.trim() ? ta.value.trim() + '\n' + r.cidr : r.cidr;
+            log(`رنج ${r.name} اضافه شد`, 'info');
+            switchTab('scan');
+        };
+        grid.appendChild(div);
+    });
+}
+
+function buildQuickRanges() {
+    const chips = document.getElementById('quickRanges');
+    chips.innerHTML = '';
+    QUICK_RANGES.forEach(r => {
+        const chip = document.createElement('div');
+        chip.className = 'chip';
+        chip.textContent = r.name;
+        chip.onclick = () => chip.classList.toggle('selected');
+        chip._cidr = r.cidr;
+        chips.appendChild(chip);
+    });
+}
+function loadSelectedRange() {
+    const cidrs = [];
+    document.querySelectorAll('#quickRanges .chip.selected').forEach(ch => { if (ch._cidr) cidrs.push(ch._cidr); });
+    if (!cidrs.length) { alert('هیچ رنجی انتخاب نشده'); return; }
+    document.getElementById('ipInput').value = cidrs.join('\n');
+    log(`${cidrs.length} رنج بارگذاری شد`, 'info');
+}
+function prepareIPs() {
+    const ta = document.getElementById('ipInput');
+    const ips = parseIPList(ta.value, getPerCidr());
+    if (!ips.length) { alert('IP معتبری یافت نشد'); return; }
+    ta.value = ips.join('\n');
+    log(`${ips.length} IP آماده شد`, 'info');
+}
+function clearIPs() { document.getElementById('ipInput').value = ''; }
+
+function buildPorts() {
+    const grid = document.getElementById('portGrid');
+    grid.innerHTML = '';
+    const known = new Set(PORTS.map(p => p.num));
+    PORTS.forEach(p => addPortCard(grid, p.num, p.name, p.tls, false));
+    [...selectedPorts].filter(p => !known.has(p)).forEach(p => addPortCard(grid, p, 'custom', TLS_PORTS.has(p), true));
+}
+function addPortCard(grid, num, name, tls, custom) {
+    const card = document.createElement('div');
+    card.className = `port-card ${selectedPorts.has(num) ? 'active' : ''} ${tls ? 'tls' : ''}`;
+    card.innerHTML = `<div class="port-num">${num}</div><div class="port-name">${esc(name)}</div>`;
+    card.onclick = () => {
+        if (custom) { selectedPorts.delete(num); card.remove(); }
+        else {
+            if (selectedPorts.has(num)) selectedPorts.delete(num); else selectedPorts.add(num);
+            card.classList.toggle('active');
+        }
+        saveSettings();
+    };
+    grid.appendChild(card);
+}
+function addCustomPort() {
+    const inp = document.getElementById('customPort');
+    const port = parseInt(inp.value);
+    if (port > 0 && port < 65536 && !selectedPorts.has(port)) {
+        selectedPorts.add(port);
+        addPortCard(document.getElementById('portGrid'), port, 'custom', TLS_PORTS.has(port), true);
+        saveSettings();
+    }
+    inp.value = '';
+}
+
+function switchTab(tab) {
+    ['scan', 'auto', 'bpb', 'tools', 'ranges'].forEach(p => {
+        const panel = document.getElementById(`panel-${p}`);
+        if (panel) panel.classList.toggle('active', p === tab);
+    });
+    document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.tab === tab));
+}
+
+// ========== مقداردهی اولیه ==========
+loadSettings();
+buildPorts();
+buildQuickRanges();
+buildRangesGrid();
+['timeout', 'concurrency', 'perCidr'].forEach(id => document.getElementById(id).addEventListener('change', saveSettings));
+if (location.protocol === 'https:') document.getElementById('httpsNotice').classList.add('show');
+log('SalehFrame IP Scanner v1.0 آماده است 🔥', 'success');
 </script>
 </body>
 </html>
